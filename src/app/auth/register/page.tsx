@@ -9,9 +9,15 @@ export const metadata: Metadata = {
     title: {
         absolute: `Register to ${APP_TITLE}`
     }
-};
+}
 
-export default function RegisterPage() {
+interface Props {
+    searchParams: Promise<{redirectTo?: string}>;
+}
+
+export default async function RegisterPage({searchParams}: Props) {
+    const {redirectTo} = await searchParams;
+
     return(
         <div className="flex flex-col gap-6">
             <h1 className="text-4xl font-bold text-center">
@@ -19,8 +25,13 @@ export default function RegisterPage() {
             </h1>
             <RegisterForm/>
             <SeparatorWithText text="OR"/>
-            <ContinueWithProviders/>
-            <AuthFormNavigate text="Have an account?" href="log-in" name="Log in"/>
+            <ContinueWithProviders redirectTo={redirectTo}/>
+            <AuthFormNavigate 
+                text="Have an account?" 
+                href="log-in" 
+                name="Log in"
+                redirectTo={redirectTo}
+            />
         </div>
     );
 }

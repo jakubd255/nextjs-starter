@@ -16,7 +16,9 @@ export default async function updateAlbumAction(_: unknown, data: FormData) {
         data,
         policy: definePolicy(FILE_POLICIES.any, {maxFiles: 10}),
         current: album?.files ?? [],
-        persist: (files) => upsertAlbumImages(user.id, files),
+        persist: async (files) => {
+            await upsertAlbumImages(user.id, files);
+        },
         scope: user.id
     });
 

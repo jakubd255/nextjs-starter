@@ -33,7 +33,7 @@ export async function handleOAuthLoginOrRegister(params: HandleOAuthParams): Pro
 		const user = await createUser({
 			name, 
 			email, 
-			password: null, 
+			rawPassword: null, 
 			role: "USER", 
 			verified: true,
 			profileImage: profileImage
