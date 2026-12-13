@@ -21,7 +21,15 @@ export const users = pgTable("users", {
 });
 
 export type User = typeof users.$inferSelect;
-export type UserUpdate = Partial<Omit<User, "id" | "createdAt" | "password">>;
+export type UserCreate = Omit<typeof users.$inferInsert, "id"> & {rawPassword?: string | null};
+export type UserUpdate = Partial<Omit<UserCreate, "id" | "createdAt">>;
+
+export interface UserProfile {
+    id: string;
+    name: string;
+    email: string;
+    pendingEmail?: string | null;
+}
 
 export interface UserProfile {
     id: string;
