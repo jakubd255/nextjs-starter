@@ -39,7 +39,5 @@ export default async function updateEmailAction(_: unknown, data: FormData) {
 
     await logEmailChange(user.id, user.email, email);
 
-    revalidatePath("/");
-
     return actionSuccess().build();
 }

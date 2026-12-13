@@ -7,7 +7,7 @@ export default async function ProtectedLayout({children}: Readonly<{children: Re
 
     return(
         <SessionProvider value={{user, session}}>
-            <Navbar user={user}/>
+            <Navbar showUser/>
             <main className="flex flex-col items-center px-2 sm:px-4 my-10">
                 {children}
             </main>

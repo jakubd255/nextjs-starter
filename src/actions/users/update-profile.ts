@@ -27,7 +27,7 @@ export default async function updateProfileAction(_: unknown, data: FormData) {
     
     await updateUser(user.id, {name, bio});
 
-    revalidatePath("/");
-    
-    return  actionSuccess().build();
+    revalidatePath("/admin/users");
+        
+    return actionSuccess().build();
 }

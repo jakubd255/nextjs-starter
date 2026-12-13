@@ -5,7 +5,6 @@ import { validateRequest } from "@/lib/auth/session";
 import { definePolicy, FILE_POLICIES } from "@/lib/upload/policy";
 import { syncFiles } from "@/lib/upload/sync-files";
 import { actionFailure, actionSuccess } from "@/lib/utils/action-result";
-import { revalidatePath } from "next/cache";
 
 export default async function updateAlbumAction(_: unknown, data: FormData) {
     const {user, session} = await validateRequest();
@@ -23,6 +22,5 @@ export default async function updateAlbumAction(_: unknown, data: FormData) {
 
     if(!result.ok) return actionFailure().message(result.message).build();
 
-    revalidatePath("/");
     return actionSuccess().data({files: result.files}).build();
 }

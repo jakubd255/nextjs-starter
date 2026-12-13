@@ -8,12 +8,15 @@ import { UserProfile } from "@/db/schema/users";
 import { handleActionResult } from "@/lib/utils/action-result";
 import InstantFileInput from "@/components/kit/file-input/instant-file-input";
 import { definePolicy, FILE_POLICIES } from "@/lib/upload/policy";
+import { useSession } from "@/components/providers/session-provider";
 
 interface Props {
     user: UserProfile;
 }
 
 export default function UpdateProfileImage({user}: Props) {
+    const {updateUser} = useSession();
+    
     const [pending, startTransition] = useTransition();
 
     const submit = (fd: FormData) => {
@@ -21,6 +24,9 @@ export default function UpdateProfileImage({user}: Props) {
         startTransition(async () => {
             const result = await updateAvatarAction(undefined, fd);
             handleActionResult(result);
+            if(result.success) {
+                updateUser({profileImage: result.image?.url ?? null});
+            }
         });
     };
 
@@ -37,7 +43,8 @@ export default function UpdateProfileImage({user}: Props) {
                 hasFile={!!user.profileImage}
                 onSubmit={submit}
                 disabled={pending} 
-                policy={policy}/>
+                policy={policy}
+            />
         </div>
     );
 }

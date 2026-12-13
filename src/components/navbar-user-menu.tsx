@@ -5,13 +5,11 @@ import logOutAction from "@/actions/auth/log-out";
 import UserAvatar from "./kit/user-avatar";
 import { hasPermission } from "@/lib/auth/permissions";
 import ActionsMenu from "./kit/actions-menu";
-import { User } from "lucia";
+import { useSession } from "./providers/session-provider";
 
-interface Props {
-    user: User;
-}
+export default function NavbarUserMenu() {
+    const {user} = useSession();
 
-export default function NavbarUserMenu({user}: Props) {
     return(
         <ActionsMenu
             trigger={<UserAvatar user={user} hideBorder/>}
