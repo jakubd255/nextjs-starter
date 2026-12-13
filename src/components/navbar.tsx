@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { DarkModeToggle } from "./dark-mode-toggle";
 import NavbarUserMenu from "./navbar-user-menu";
+import { APP_TITLE } from "@/lib/constants";
 
 interface Props {
     showUser?: boolean;
@@ -11,7 +12,7 @@ export default function Navbar({showUser}: Props) {
         <header className="w-full px-4 py-2 z-10 flex justify-between items-center border-b sticky top-0 backdrop-blur bg-background/90">
             <Link href="/">
                 <h1 className="text-2xl font-bold hover:underline">
-                    NextJS Starter
+                    {APP_TITLE}
                 </h1>
             </Link>
             <div className="flex gap-2">

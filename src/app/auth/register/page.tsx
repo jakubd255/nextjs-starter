@@ -6,7 +6,9 @@ import { APP_TITLE } from "@/lib/constants";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: `Register to ${APP_TITLE}`,
+    title: {
+        absolute: `Register to ${APP_TITLE}`
+    }
 };
 
 export default function RegisterPage() {
